@@ -1,0 +1,7 @@
+[opener]
+reveal = [{ desc = "Reveal in Dolphin", run = "dolphin --select %s", orphan = true }]
+image_edit = [{ desc = "Edit with Gimp", run = "gimp %s", orphan = true }]
+image_view = [{ desc = "View in NSXIV", run = "nsxiv %s", orphan = true }]
+
+[open]
+prepend_rules = [{ mime = "image/*", use = ["image_view", "image_edit", "reveal"] }]
