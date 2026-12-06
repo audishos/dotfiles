@@ -310,16 +310,6 @@ animations {
 // Find more information on the wiki:
 // https://niri-wm.github.io/niri/Configuration:-Window-Rules
 
-// Work around WezTerm's initial configure bug
-// by setting an empty default-column-width.
-window-rule {
-    // This regular expression is intentionally made as specific as possible,
-    // since this is the default config, and we want no false positives.
-    // You can get away with just app-id="wezterm" if you want.
-    match app-id=r#"^org\.wezfurlong\.wezterm$"#
-    default-column-width {}
-}
-
 // Open the Firefox picture-in-picture player as floating by default.
 window-rule {
     // This app-id regular expression will work for both:
@@ -329,21 +319,16 @@ window-rule {
     open-floating true
 }
 
-// Example: block out two password managers from screen capture.
-// (This example rule is commented out with a "/-" in front.)
-/-window-rule {
+window-rule {
     match app-id=r#"^org\.keepassxc\.KeePassXC$"#
-    match app-id=r#"^org\.gnome\.World\.Secrets$"#
-
     block-out-from "screen-capture"
 
     // Use this instead if you want them visible on third-party screenshot tools.
     // block-out-from "screencast"
 }
 
-// Example: enable rounded corners for all windows.
-// (This example rule is commented out with a "/-" in front.)
-/-window-rule {
+// Enable rounded corners for all windows.
+window-rule {
     geometry-corner-radius 12
     clip-to-geometry true
 }
@@ -634,8 +619,23 @@ binds {
 }
 
 window-rule {
-    geometry-corner-radius 12
-    clip-to-geometry true
+  match app-id="org.keepassxc.KeePassXC"
+  open-floating true
+}
+
+window-rule {
+  match app-id=r#"firefox$"#
+  default-column-width { proportion 0.66667; }
+}
+
+window-rule {
+  match app-id="org.mozilla.Thunderbird"
+  default-column-width { proportion 0.66667; }
+}
+
+window-rule {
+  match app-id=r#"^foot$"#
+  default-column-width { proportion 0.33333; }
 }
 
 include "colors.kdl"
