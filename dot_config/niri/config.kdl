@@ -621,6 +621,7 @@ binds {
 window-rule {
   match app-id="org.keepassxc.KeePassXC"
   open-floating true
+  default-window-height { fixed 768; }
 }
 
 window-rule {
@@ -634,8 +635,23 @@ window-rule {
 }
 
 window-rule {
+  match app-id="org.mozilla.Thunderbird" title=r#"^Write"#
+  default-column-width { proportion 0.33333; }
+}
+
+window-rule {
   match app-id=r#"^foot$"#
   default-column-width { proportion 0.33333; }
+}
+
+window-rule {
+  match app-id="io.github.snowy-fluffy.freshgram"
+  default-column-width { proportion 0.33333; }
+}
+
+window-rule {
+  match app-id="org.kde.kalk"
+  open-floating true
 }
 
 include "colors.kdl"
